@@ -1,5 +1,5 @@
 /* رحلة الخدمة — التطبيق الرئيسي (بيشتغل مع js/main.js اللي بيربطه بـ Firebase) */
-var CFG=window.CFG,LAND=window.LAND||'',IMG=window.STATUE||'assets/statue.jpg';
+var CFG=window.CFG,LAND=window.LAND||'',IMG=window.STATUE||'statue.jpg';
 var $=function(i){return document.getElementById(i)},NS='http://www.w3.org/2000/svg';
 
 function E(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}

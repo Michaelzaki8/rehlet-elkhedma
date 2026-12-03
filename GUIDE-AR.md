@@ -11,7 +11,7 @@
 5. علّم على **Add a README file**.
 6. اضغط **Create repository**.
 7. جوه المستودع اضغط **Add file** ثم **Upload files**.
-8. افتح مجلد `rehlet-elkhedma` اللي على جهازك (بعد ما تفك الضغط)، واسحب **كل اللي جواه** (index.html و css و js و assets و firestore.rules و GUIDE-AR.md) على صفحة GitHub مرة واحدة.
+8. افتح مجلد `rehlet-elkhedma` اللي على جهازك (بعد ما تفك الضغط)، واسحب **كل اللي جواه** (كل الملفات، وكلها في مكان واحد من غير فولدرات) على صفحة GitHub مرة واحدة.
 9. استنى لحد ما كل الملفات تظهر، وانزل لتحت واضغط **Commit changes**.
 10. روح **Settings** (من فوق) ثم **Pages** (من القايمة اللي على الشمال).
 11. تحت **Build and deployment** اختار **Source: Deploy from a branch**، وفي **Branch** اختار `main` و `/ (root)`، واضغط **Save**.
@@ -38,7 +38,7 @@
 
 ## الجزء 3: ربط الموقع بـ Firebase
 
-1. على GitHub افتح الملف `js/config.js` واضغط علامة القلم (Edit).
+1. على GitHub افتح الملف `config.js` واضغط علامة القلم (Edit).
 2. بدّل القيم اللي مكتوب قبلها `PASTE_`:
    - `apiKey` و `authDomain` و `projectId` و `appId` بالقيم اللي نسختها.
    - `adminEmail` بإيميل Gmail بتاعك.
