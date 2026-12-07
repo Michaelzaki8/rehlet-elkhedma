@@ -13,10 +13,6 @@ var ST=CFG.stations.map(function(s,i){var o={n:s.n,t:s.t,x:POS[i][0],y:POS[i][1]
 var CRD=CFG.criteria.slice();
 var S={sv:CFG.servants.map(function(s,i){var o={};for(var k in s)o[k]=s[k];o.order=i;return o}),weeks:[],rec:{},bon:[],adj:[],admin:false,sel:null,wk:null,ready:0,rot:false,mob:false,dock:false,tab:0,mode:0,crit:0,pick:null,bp:null,pts:3},BS={},AVS={},segs=[],sts=[],prevR=null,db=null,store=null,Q={},TT={};
 try{S.mob=matchMedia('(max-width: 860px)').matches;S.rot=S.mob}catch(e){}
-var SAFE=false;try{SAFE=/SamsungBrowser/i.test(navigator.userAgent);if(/[?&]safe=1/.test(location.search))SAFE=true;if(/[?&]safe=0/.test(location.search))SAFE=false}catch(e){}
-function cv(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
-function baseURI(){var svg="<svg xmlns='http://www.w3.org/2000/svg' viewBox='-600 -650 2300 1700' width='2300' height='1700'><rect x='-600' y='-650' width='2300' height='1700' fill='"+cv('--sea')+"'/><path d='"+LAND+"' fill='none' stroke='"+cv('--halo')+"' stroke-opacity='.4' stroke-width='11' stroke-linejoin='round'/><path d='"+LAND+"' fill='"+cv('--land')+"' fill-rule='evenodd' stroke='"+cv('--coast')+"' stroke-width='1.3'/></svg>";return 'data:image/svg+xml,'+encodeURIComponent(svg)}
-function avURI(g,i,bow,col,mv){var svg=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='-30 -68 60 74' width='60' height='74'><style>.lg{transform-box:fill-box;transform-origin:50% 0;animation:walk .6s ease-in-out infinite alternate;animation-play-state:${mv?'running':'paused'}}.lg.bk{animation-direction:alternate-reverse}@keyframes walk{from{transform:rotate(-26deg)}to{transform:rotate(26deg)}}.eye{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}@keyframes blink{94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}.mk{animation:mkf 1.6s infinite}@keyframes mkf{50%{opacity:.2}}</style><g style='color:${col}'>${GM(g,i,bow)}</g></svg>`;return 'data:image/svg+xml,'+encodeURIComponent(svg)}
 var CAM={vb:null,manual:false,raf:0,ptr:{},moved:0,tgt:null};
 function pt(x,y){return S.rot?[y,(1000-x)*1.35]:[x,y]}
 function sp(s){var p=pt(s.x,s.y);return S.rot&&s.v?[p[0]+s.v[0],p[1]+s.v[1]]:p}
@@ -27,7 +23,7 @@ function GM(g,i,bow){var f=g=='f',j=i%4,sk=['#f6d0a8','#eab98f','#dca57a','#f2c3
  var lc=f?sk:'#4a5a8a';
  return `<ellipse rx='13' ry='3' fill='#0003'/><g ${O}>${bh}<g class='lg'><rect x='-8' y='-11' width='7' height='9' rx='3' fill='${lc}'/><rect x='-9' y='-4' width='9' height='5' rx='2.5' fill='#3a2f2f'/></g><g class='lg bk'><rect x='1' y='-11' width='7' height='9' rx='3' fill='${lc}'/><rect x='0' y='-4' width='9' height='5' rx='2.5' fill='#3a2f2f'/></g>${f?`<path d='M-8-23h16l5 17q0 2-2 2h-22q-2 0-2-2z' fill='currentColor'/>`:`<rect x='-9' y='-23' width='18' height='15' rx='6' fill='currentColor'/>`}<g class='lg bk'><rect x='-14.5' y='-22' width='5.5' height='12' rx='2.7' fill='currentColor'/><circle cx='-11.7' cy='-9.5' r='3' fill='${sk}'/></g><g class='lg'><rect x='9' y='-22' width='5.5' height='12' rx='2.7' fill='currentColor'/><circle cx='11.7' cy='-9.5' r='3' fill='${sk}'/></g><circle cx='-16.5' cy='-38' r='3.6' fill='${sk}'/><circle cx='16.5' cy='-38' r='3.6' fill='${sk}'/><rect x='-16' y='-53' width='32' height='29' rx='13' fill='${sk}'/>${fh}</g><g class='eye' fill='#2a2438'><ellipse cx='-6' cy='-37' rx='1.9' ry='2.5'/><ellipse cx='6' cy='-37' rx='1.9' ry='2.5'/></g>${f?`<ellipse cx='-10.5' cy='-31.5' rx='2.6' ry='1.5' fill='#ffb4aa' opacity='.3'/><ellipse cx='10.5' cy='-31.5' rx='2.6' ry='1.5' fill='#ffb4aa' opacity='.3'/>`:''}<path d='M-3-31q3 3 6 0' fill='none' stroke='#2a2438' stroke-width='1.6' stroke-linecap='round'/><path class='mk' d='M-23-48q-3 4-1 8M23-48q3 4 1 8' fill='none' stroke='#2a2438' stroke-width='1.5' stroke-linecap='round'/>`}
 
-function AV(g,n,i,b,bow,col){var r=S.rot,sc=r?1:.8,art=SAFE?`<image href='${avURI(g,i,bow,col,false)}' x='${-30*sc}' y='${-68*sc}' width='${60*sc}' height='${74*sc}'/>`:`<g transform='scale(${sc})'>${GM(g,i,bow)}</g>`;return `<g class='b'>${art}</g><text class='nl' y='${r?17:13}' font-size='${r?15:11}'>${esc(n)}</text>${b?`<text class='bdg' y='${r?33:25}' font-size='${r?14:10}'>⚡ ${b}</text>`:''}`}
+function AV(g,n,i,b,bow){var r=S.rot,sc=r?1:.8;return `<g class='b'><g transform='scale(${sc})'>${GM(g,i,bow)}</g></g><text class='nl' y='${r?17:13}' font-size='${r?15:11}'>${esc(n)}</text>${b?`<text class='bdg' y='${r?33:25}' font-size='${r?14:10}'>⚡ ${b}</text>`:''}`}
 
 
 var GEO=[['إيطاليا',15.2,40.6],['اليونان',19.2,39.3],['تركيا',34.5,39.6],['سوريا',36.9,34.4],['ليبيا',18,32.3]];
@@ -38,7 +34,8 @@ function buildMap(){
  svg.setAttribute('viewBox',rot?'0 0 580 1350':'0 0 1000 580');svg.setAttribute('class',rot?'vert':'land');
  E('rect',{x:-3000,y:-3000,width:8000,height:8000,class:'sea'},svg);
  var g=E('g',{},svg);if(rot)g.setAttribute('transform','matrix(0 -1.35 1 0 0 1350)');
- if(SAFE){E('image',{href:baseURI(),x:-600,y:-650,width:2300,height:1700},g)}else{E('path',{d:LAND,class:'halo'},g);E('path',{d:LAND,class:'land'},g)}
+ E('path',{d:LAND,class:'halo'},g);
+ E('path',{d:LAND,class:'land'},g);
  var sq=pt(420,480);E('text',{x:sq[0],y:sq[1],class:'geo sea-t','font-size':rot?26:22},svg).textContent='البحر المتوسط';
  GEO.forEach(function(q){var p=pt((q[1]-9.5)*34.48,(44.65-q[2])*43.76);E('text',{x:p[0],y:p[1],class:'geo','font-size':rot?18:15},svg).textContent=q[0]});
  var cp=pt(70,520),c=E('g',{class:'cmp',transform:'translate('+cp[0]+','+cp[1]+')'},svg);
@@ -94,12 +91,12 @@ function syncAv(t){var seen={},grp={},placed=[];
  S.sv.forEach(function(v){seen[v.id]=1;var g=AVS[v.id];
   if(!g){g=AVS[v.id]=E('g',{class:'av'},$('avs'));g.onclick=function(e){e.stopPropagation();if(CAM.moved>6){CAM.moved=0;return}S.sel=v.id;render();if(S.admin)showPop(v.id,e)}}
   g.style.color=v.color;
-  var key=v.name+v.g+(v.model||0)+(v.bow||'')+(BS[v.id]||0)+S.rot;if(g._k!=key){g._k=key;g.innerHTML=AV(v.g,v.name,v.model||0,BS[v.id],v.bow,v.color)}
+  var key=v.name+v.g+(v.model||0)+(v.bow||'')+(BS[v.id]||0)+S.rot;if(g._k!=key){g._k=key;g.innerHTML=AV(v.g,v.name,v.model||0,BS[v.id],v.bow)}
   var r=stg(v,t);(grp[r]=grp[r]||[]).push(v)});
  Object.keys(grp).map(Number).sort(function(a,b){return b-a}).forEach(function(r){
   var list=grp[r],pts=layoutGroup(r,list,placed);
   list.forEach(function(v,i){var g=AVS[v.id],x=pts[i][0],y=pts[i][1],w=AVW(v);placed.push([x-w/2-4,y-(S.rot?58:50),x+w/2+4,y+(S.rot?30:26)]);
-   if(g._x!==undefined&&(g._x!=x||g._y!=y)){g.classList.add('mv');if(SAFE){var im=g.querySelector('image');if(im)im.setAttribute('href',avURI(v.g,v.model||0,v.bow,v.color,true))}clearTimeout(g._tm);g._tm=setTimeout(function(){g.classList.remove('mv');if(SAFE){var im2=g.querySelector('image');if(im2)im2.setAttribute('href',avURI(v.g,v.model||0,v.bow,v.color,false))}},1500)}
+   if(g._x!==undefined&&(g._x!=x||g._y!=y)){g.classList.add('mv');clearTimeout(g._tm);g._tm=setTimeout(function(){g.classList.remove('mv')},1500)}
    g._x=x;g._y=y;g.style.transform='translate('+x+'px,'+y+'px)';g.classList.toggle('dim',!!S.sel&&S.sel!=v.id)})});
  for(var id in AVS)if(!seen[id]){AVS[id].remove();delete AVS[id]}}
 function curVB(){var a=($('map').getAttribute('viewBox')||'0 0 1000 580').split(/[ ,]+/).map(Number);return{x:a[0],y:a[1],w:a[2],h:a[3]}}
@@ -272,10 +269,9 @@ window.startApp=function(st,opt){
  sub('adj',function(a){S.adj=a});
  subDoc('settings/main',applySettings)};
 try{matchMedia('(max-width: 860px)').addEventListener('change',function(e){S.mob=e.matches;S.rot=S.mob&&!S.dock;buildMap();render();if(S.dock)autoFit(true)})}catch(e){}
-function applyTheme(t){var r=document.documentElement;if(t=='dark'||t=='light')r.setAttribute('data-theme',t);else r.removeAttribute('data-theme');if(SAFE&&AVS&&sts.length){setTimeout(function(){buildMap();render()},0)}var b=$('theme');if(b)b.textContent=t=='dark'?'🌙 داكن':t=='light'?'☀️ فاتح':'🌓 تلقائي'}
+function applyTheme(t){var r=document.documentElement;if(t=='dark'||t=='light')r.setAttribute('data-theme',t);else r.removeAttribute('data-theme');var b=$('theme');if(b)b.textContent=t=='dark'?'🌙 داكن':t=='light'?'☀️ فاتح':'🌓 تلقائي'}
 var TH='auto';try{TH=localStorage.getItem('jr_theme')||'auto'}catch(e){}
 applyTheme(TH);
 $('theme').onclick=function(){TH=TH=='auto'?'dark':TH=='dark'?'light':'auto';try{localStorage.setItem('jr_theme',TH)}catch(e){}applyTheme(TH)};
-try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(){if(SAFE){buildMap();render()}})}catch(e){}
 buildMap();
 render();
