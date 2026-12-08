@@ -5,14 +5,17 @@ window.CFG = {
 
   /* 1) إعدادات Firebase: هتنسخها من موقع Firebase (الدليل بيشرح فين) */
   firebase: {
-    apiKey: "PASTE_API_KEY",
-    authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
-    projectId: "PASTE_PROJECT_ID",
-    appId: "PASTE_APP_ID"
+    apiKey: "AIzaSyBiN1Zhs3s6Ukcp0GnveriX1rMv6cOBzlM",
+    authDomain: "rehlet-elkhedma.firebaseapp.com",
+    projectId: "rehlet-elkhedma",
+    storageBucket: "rehlet-elkhedma.firebasestorage.app",
+    messagingSenderId: "392303665519",
+    appId: "1:392303665519:web:3a2c390b1ccc8e1ed8889a"
   },
 
+
   /* 2) إيميل Gmail بتاعك (الأدمن الوحيد) */
-  adminEmail: "PASTE_YOUR_GMAIL_HERE",
+  adminEmail: "michaelzaki77@gmail.com",
 
   /* 3) أول أسبوع بيتقترح عليك في لوحة الأدمن (تاريخ يوم الجمعة) */
   startDate: "2026-12-04",
